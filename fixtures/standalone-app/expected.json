@@ -1,0 +1,11 @@
+{
+  "findings": [
+    { "id": "src/app/dead.component.ts#DeadComponent", "confidence": "SAFE", "kind": "component" },
+    { "id": "src/app/whisper.pipe.ts#WhisperPipe", "confidence": "SAFE", "kind": "pipe" },
+    { "id": "src/app/dead.service.ts#DeadService", "confidence": "SAFE", "kind": "injectable" },
+    { "id": "src/app/root.service.ts#RootService", "confidence": "LIKELY", "kind": "injectable" },
+    { "id": "src/app/lazy/orphan.component.ts#OrphanComponent", "confidence": "SAFE", "kind": "component" },
+    { "id": "src/app/util/helpers.ts#deadHelper", "confidence": "SAFE", "kind": "function" },
+    { "id": "src/app/util/helpers.ts#DeadModel", "confidence": "SAFE", "kind": "interface" }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "findings": [
+    { "id": "src/state/users.actions.ts#purgeUsers", "confidence": "SAFE", "kind": "ngrx-action" },
+    { "id": "src/state/users.selectors.ts#selectAdmins", "confidence": "SAFE", "kind": "ngrx-selector" },
+    { "id": "src/state/users.reducer.ts#abandonedReducer", "confidence": "SAFE", "kind": "ngrx-reducer" }
+  ]
+}

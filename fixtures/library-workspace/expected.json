@@ -1,0 +1,5 @@
+{
+  "findings": [
+    { "id": "projects/ui-lib/src/lib/dead-internal.service.ts#DeadInternalService", "confidence": "SAFE", "kind": "injectable" }
+  ]
+}

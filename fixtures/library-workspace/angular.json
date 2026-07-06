@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "projects": {
+    "ui-lib": {
+      "root": "projects/ui-lib",
+      "sourceRoot": "projects/ui-lib/src",
+      "projectType": "library",
+      "architect": {
+        "build": { "options": { "tsConfig": "projects/ui-lib/tsconfig.json" } }
+      }
+    }
+  }
+}

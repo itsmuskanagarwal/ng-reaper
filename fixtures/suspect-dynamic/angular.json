@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "projects": {
+    "suspect-dynamic": {
+      "root": "",
+      "sourceRoot": "src",
+      "projectType": "application",
+      "architect": {
+        "build": { "options": { "browser": "src/main.ts", "tsConfig": "tsconfig.json" } }
+      }
+    }
+  }
+}

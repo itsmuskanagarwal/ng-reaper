@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "projects": {
+    "ngmodule-app": {
+      "root": "",
+      "sourceRoot": "src",
+      "projectType": "application",
+      "architect": {
+        "build": { "options": { "main": "src/main.ts", "tsConfig": "tsconfig.json" } }
+      }
+    }
+  }
+}

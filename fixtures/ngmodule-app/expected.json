@@ -1,0 +1,6 @@
+{
+  "findings": [
+    { "id": "src/app/dead-card.component.ts#DeadCardComponent", "confidence": "SAFE", "kind": "component" },
+    { "id": "src/app/dead.directive.ts#DeadDirective", "confidence": "SAFE", "kind": "directive" }
+  ]
+}

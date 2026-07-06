@@ -1,0 +1,13 @@
+{
+  "version": 1,
+  "projects": {
+    "standalone-app": {
+      "root": "",
+      "sourceRoot": "src",
+      "projectType": "application",
+      "architect": {
+        "build": { "options": { "browser": "src/main.ts", "tsConfig": "tsconfig.json" } }
+      }
+    }
+  }
+}

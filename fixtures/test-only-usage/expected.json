@@ -1,0 +1,5 @@
+{
+  "findings": [
+    { "id": "src/app/legacy-helper.ts#legacyHelper", "confidence": "LIKELY", "kind": "function" }
+  ]
+}

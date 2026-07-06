@@ -1,0 +1,7 @@
+{
+  "findings": [
+    { "id": "src/app/banner.component.ts#BannerComponent", "confidence": "SUSPECT", "kind": "component" },
+    { "id": "src/app/selector-suspect.component.ts#SelectorSuspectComponent", "confidence": "SUSPECT", "kind": "component" },
+    { "id": "src/app/truly-dead.component.ts#TrulyDeadComponent", "confidence": "SAFE", "kind": "component" }
+  ]
+}
