@@ -1,0 +1,35 @@
+name: "Bug report"
+description: Crashes, wrong totals, broken reports, fixer misbehavior — anything that isn't a false positive (use the dedicated template for those).
+title: "[Bug] "
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you ran, what you expected, what you got. Paste the full error output for crashes (`--verbose` output is even better).
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Repro fixture or repo link
+      description: |
+        A minimal `fixtures/<case>/`-shaped directory, or a link to a repository + exact command. Issues without a reproducible starting point usually stall.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: ng-reaper / Node / Angular / OS
+      placeholder: "ng-reaper 1.0.0, Node 22.11, Angular 18.2, macOS 15"
+    validations:
+      required: true
+  - type: dropdown
+    id: workspace
+    attributes:
+      label: Workspace type
+      options: [Angular CLI (angular.json), Nx (project.json), bare tsconfig, other/unsure]
+    validations:
+      required: true

@@ -1,0 +1,59 @@
+name: "False positive: live code was flagged"
+description: ng-reaper reported code as dead that is actually used. The most important issue type for this tool.
+title: "[FP] "
+labels: [false-positive]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you — confirmed false positives become permanent regression fixtures, so this report directly improves the tool for everyone. Before filing, please run `npx ng-reaper explain <symbol>` and check the [false-positive guide](../../docs/false-positive-guide.md); several common cases have config answers.
+  - type: input
+    id: symbol
+    attributes:
+      label: Flagged symbol
+      description: The reported id, e.g. `src/app/hero.ts#HeroComponent`
+    validations:
+      required: true
+  - type: dropdown
+    id: tier
+    attributes:
+      label: Reported confidence tier
+      options: [SAFE, LIKELY, SUSPECT]
+    validations:
+      required: true
+  - type: textarea
+    id: explain
+    attributes:
+      label: Output of `ng-reaper explain <symbol>`
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: usage
+    attributes:
+      label: Where the symbol is actually used
+      description: The file/line and mechanism (template, DI token, dynamic creation, external consumer, …) that ng-reaper missed.
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Minimal repro (fixture-shaped) or repo link
+      description: |
+        A minimal set of files reproducing the miss — ideally shaped like a `fixtures/<case>/` directory (angular.json + tsconfig.json + the involved sources). A link to a public repo + the command you ran also works. **Reports with a repro get fixed first.**
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      description: ng-reaper / Node / Angular
+      placeholder: "ng-reaper 1.0.0, Node 22.11, Angular 18.2"
+    validations:
+      required: true
+  - type: checkboxes
+    id: fixture
+    attributes:
+      label: Fixture contribution
+      options:
+        - label: I'm interested in submitting this case as a fixture PR (we'll help — see CONTRIBUTING.md)

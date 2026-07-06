@@ -1,0 +1,55 @@
+name: nightly-corpus
+# Drift detection: run the analyzer against real OSS Angular apps every night
+# and diff the findings against the committed snapshots. A diff is not
+# necessarily a bug — but it must be explained (upstream moved, or we changed
+# behavior) before it is committed as the new snapshot.
+on:
+  schedule:
+    - cron: '17 3 * * *'
+  workflow_dispatch:
+
+jobs:
+  corpus:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: angular-realworld
+            repo: https://github.com/gothinkster/angular-realworld-example-app
+          - name: ngrx-example
+            repo: https://github.com/ngrx/platform
+            subdir: projects/example-app
+          - name: tensorboard-webapp
+            repo: https://github.com/tensorflow/tensorboard
+            subdir: tensorboard/webapp
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Clone corpus app
+        run: git clone --depth 1 ${{ matrix.repo }} /tmp/corpus
+      - name: Analyze
+        run: |
+          node dist/cli.js /tmp/corpus/${{ matrix.subdir }} --report json --output /tmp/findings.json || true
+          jq '[.findings[] | {id: .symbol.id, confidence}]' /tmp/findings.json > /tmp/findings-normalized.json
+      - name: Diff against snapshot
+        run: |
+          SNAPSHOT="corpus-snapshots/${{ matrix.name }}.json"
+          if [ -f "$SNAPSHOT" ]; then
+            diff -u "$SNAPSHOT" /tmp/findings-normalized.json || {
+              echo "::warning::Corpus drift detected for ${{ matrix.name }} — investigate before updating the snapshot."
+              exit 1
+            }
+          else
+            echo "No snapshot yet for ${{ matrix.name }}; upload artifact and commit it as $SNAPSHOT."
+          fi
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: corpus-${{ matrix.name }}
+          path: /tmp/findings-normalized.json

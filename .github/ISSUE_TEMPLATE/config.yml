@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Question / discussion
+    url: https://github.com/muskan-agarwal/ng-reaper/discussions
+    about: Usage questions, ideas, and "is this expected?" conversations.
