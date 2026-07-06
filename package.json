@@ -1,0 +1,67 @@
+{
+  "name": "ng-reaper",
+  "version": "1.0.0",
+  "description": "Find provably dead code in Angular applications — components, templates, services, and NgRx artifacts — and delete the safe parts automatically.",
+  "keywords": [
+    "angular",
+    "dead-code",
+    "static-analysis",
+    "unused",
+    "cli",
+    "ngrx",
+    "refactoring"
+  ],
+  "license": "MIT",
+  "author": "Muskan Agarwal <agarwal.muskan4444@gmail.com>",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "ng-reaper": "dist/cli.js"
+  },
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "lint": "eslint src test",
+    "format": "prettier --write \"src/**/*.ts\" \"test/**/*.ts\"",
+    "format:check": "prettier --check \"src/**/*.ts\" \"test/**/*.ts\"",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "prepublishOnly": "npm run build"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/muskan-agarwal/ng-reaper.git"
+  },
+  "dependencies": {
+    "@angular/compiler": "^19.2.25",
+    "commander": "^15.0.0",
+    "picocolors": "^1.1.1",
+    "picomatch": "^4.0.5",
+    "ts-morph": "^28.0.0",
+    "typescript": "~5.6.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.1.0",
+    "@types/picomatch": "^4.0.3",
+    "eslint": "^10.6.0",
+    "prettier": "^3.9.4",
+    "typescript-eslint": "^8.62.1",
+    "vitest": "^4.1.9"
+  }
+}
